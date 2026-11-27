@@ -4,3 +4,69 @@ GET {{BlogApi_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+POST http://localhost:5287/api/posts
+Content-Type: application/json
+
+{
+    "title": "Mi primer post",
+    "slug": "mi-primer-post",
+    "content": "Hola, este es mi blog.",
+    "isPublished": true
+}
+
+###
+
+POST http://localhost:5287/api/posts
+Content-Type: application/json
+
+{
+    "id": 999,
+    "title": "testo",
+    "slug": "test",
+    "content": "test.",
+    "isPublished": true
+}
+
+###
+
+POST http://localhost:5287/api/posts
+Content-Type: application/json
+
+{
+    "title": "",
+    "slug": "test",
+    "content": "test.",
+    "isPublished": true
+}
+
+###
+
+POST http://localhost:5287/api/posts
+Content-Type: application/json
+
+{
+    "title": "Post nuevo",
+    "slug": "test",
+    "content": "test.",
+    "isPublished": true
+}
+
+###
+
+PUT http://localhost:5287/api/posts/3
+Content-Type: application/json
+
+{
+    "content": "CONTENIDO EDITADO"
+}
+
+###
+
+GET http://localhost:5287/api/posts/3
+Content-Type: application/json
+
+###
+
+DELETE http://localhost:5287/api/posts/5
+Content-Type: application/json
