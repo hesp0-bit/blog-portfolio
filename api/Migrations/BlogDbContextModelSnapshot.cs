@@ -43,6 +43,9 @@ namespace BlogApi.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Slug")
+                        .IsUnique();
+
                     b.ToTable("Posts");
                 });
 #pragma warning restore 612, 618

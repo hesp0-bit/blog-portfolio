@@ -11,4 +11,11 @@ public class BlogDbContext : DbContext
     }
 
     public DbSet<Post> Posts => Set<Post>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Post>()
+            .HasIndex(p => p.Slug)
+            .IsUnique();
+    }
 }
