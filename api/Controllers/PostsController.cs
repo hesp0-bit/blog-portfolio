@@ -1,6 +1,7 @@
 using BlogApi.Data;
 using BlogApi.Dtos;
 using BlogApi.Models;
+using BlogApi.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -39,15 +40,26 @@ public class PostsController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Post>> CreatePost(PostRequest request)
     {
+        var counter = 1;
         var post = new Post
         {
             Title = request.Title,
-            Slug = request.Slug,
             Content = request.Content,
             IsPublished = request.IsPublished,
-            CreatedAt = DateTime.UtcNow
+            CreatedAt = DateTime.UtcNow,
+            Slug = SlugGenerator.Generate(request.Title)
         };
 
+        var baseSlug = post.Slug;
+        var candidate = baseSlug;
+
+        while (await _context.Posts.AnyAsync(p => p.Slug == candidate))
+        {
+            candidate = $"{baseSlug}-{counter}";
+            counter++;  
+        }
+
+        post.Slug = candidate;
         _context.Posts.Add(post);
         await _context.SaveChangesAsync();
 
@@ -65,7 +77,6 @@ public class PostsController : ControllerBase
         }
 
         post.Title = request.Title;
-        post.Slug = request.Slug;
         post.Content = request.Content;
         post.IsPublished = request.IsPublished;
         await _context.SaveChangesAsync();

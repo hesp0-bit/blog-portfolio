@@ -10,7 +10,6 @@ Content-Type: application/json
 
 {
     "title": "Mi primer post",
-    "slug": "mi-primer-post",
     "content": "Hola, este es mi blog.",
     "isPublished": true
 }
@@ -23,7 +22,6 @@ Content-Type: application/json
 {
     "id": 999,
     "title": "testo",
-    "slug": "test",
     "content": "test.",
     "isPublished": true
 }
@@ -35,7 +33,6 @@ Content-Type: application/json
 
 {
     "title": "",
-    "slug": "test",
     "content": "test.",
     "isPublished": true
 }
@@ -47,8 +44,18 @@ Content-Type: application/json
 
 {
     "title": "Post nuevo",
-    "slug": "test",
     "content": "test.",
+    "isPublished": true
+}
+
+###
+
+POST http://localhost:5287/api/posts
+Content-Type: application/json
+
+{
+    "title": "prueba",
+    "content": "prueba de nombres repetidos",
     "isPublished": true
 }
 
