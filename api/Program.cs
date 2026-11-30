@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using BlogApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 var jwtKey = builder.Configuration["Jwt:Key"]
@@ -11,7 +12,7 @@ var jwtKey = builder.Configuration["Jwt:Key"]
 // Add services to the container.
 
 builder.Services.AddControllers();
-builder.Services.AddDbContext<BlogDbContext>(options =>
+builder.Services.AddDbContext<DbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
 
 builder.Services
@@ -31,6 +32,7 @@ builder.Services
     });
 
 builder.Services.AddOpenApi();
+builder.Services.AddSingleton<TokenService>();
 
 var app = builder.Build();
 
