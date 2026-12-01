@@ -20,29 +20,28 @@ public class PostsController : ControllerBase
         _context = context;
     }
 
-    [HttpGet]
-    [AllowAnonymous]
-    public async Task<ActionResult<List<Post>>> GetAll()
+    private IQueryable<Post> VisiblePosts()
     {
         var query = _context.Posts.AsQueryable();
 
         if(!User.IsInRole("Admin"))
             query = query.Where(p => p.IsPublished);
 
-        return await query.OrderByDescending(p => p.CreatedAt).ToListAsync();
+        return query;
+    }
+
+    [HttpGet]
+    [AllowAnonymous]
+    public async Task<ActionResult<List<Post>>> GetAll()
+    {
+        return await VisiblePosts().OrderByDescending(p => p.CreatedAt).ToListAsync();
     }
 
     [HttpGet("{id}")]
     [AllowAnonymous]
     public async Task<ActionResult<Post>> GetById(int id)
     {
-        var query = _context.Posts.AsQueryable();
-        query = query.Where(p => p.Id == id);
-
-        if (!User.IsInRole("Admin"))
-            query = query.Where(p => p.IsPublished);
-
-        var post = await query.FirstOrDefaultAsync();
+        var post = await VisiblePosts().FirstOrDefaultAsync(p => p.Id == id);
 
         if (post is null)
             return NotFound();
