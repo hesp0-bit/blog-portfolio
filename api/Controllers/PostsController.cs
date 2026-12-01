@@ -2,6 +2,7 @@ using BlogApi.Data;
 using BlogApi.Dtos;
 using BlogApi.Models;
 using BlogApi.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,6 +10,7 @@ namespace BlogApi.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize(Roles = "Admin")]
 public class PostsController : ControllerBase
 {
     private readonly BlogDbContext _context;
@@ -19,12 +21,14 @@ public class PostsController : ControllerBase
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<List<Post>>> GetAll()
     {
         return await _context.Posts.ToListAsync();
     }
 
     [HttpGet("{id}")]
+    [AllowAnonymous]
     public async Task<ActionResult<Post>> GetById(int id)
     {
         var post = await _context.Posts.FindAsync(id);
