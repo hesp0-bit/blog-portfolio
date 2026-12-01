@@ -21,19 +21,35 @@ Content-Type: application/json
 
 ###
 
-GET {{BlogApi_HostAddress}}/api/posts
-Content-Type: application/json
-Authorization: Bearer {{login.response.body.token}}
-
-###
-
 GET {{BlogApi_HostAddress}}/api/posts/abc
 Content-Type: application/json
 Authorization: Bearer {{login.response.body.token}}
 
 ###
 
+GET {{BlogApi_HostAddress}}/api/posts/slug/mi-post-borrador
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+###
+
+GET {{BlogApi_HostAddress}}/api/posts/slug/mi-post-borrador
+Content-Type: application/json
+
+###
+
+GET {{BlogApi_HostAddress}}/api/posts/slug/testo
+Content-Type: application/json
+
+###
+
 GET {{BlogApi_HostAddress}}/api/posts/5
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+###
+
+GET {{BlogApi_HostAddress}}/api/posts
 Content-Type: application/json
 Authorization: Bearer {{login.response.body.token}}
 
