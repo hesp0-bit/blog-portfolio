@@ -127,19 +127,19 @@ Authorization: Bearer {{login.response.body.token}}
 
 ###
 
-PUT {{BlogApi_HostAddress}}/api/posts/1
+PUT {{BlogApi_HostAddress}}/api/posts/4
 Content-Type: application/json
 Authorization: Bearer {{login.response.body.token}}
 
 {
-    "title": "CONTENIDO EDIT",
+    "title": "CONTENIDO EDI22T",
     "content": "CONTENIDO EDITADO",
     "isPublished": true
 }
 
 ###
 
-DELETE {{BlogApi_HostAddress}}/api/posts/12
+DELETE {{BlogApi_HostAddress}}/api/posts/5
 Content-Type: application/json
 Authorization: Bearer {{login.response.body.token}}
 
