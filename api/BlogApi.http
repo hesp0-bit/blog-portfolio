@@ -1,7 +1,29 @@
 @BlogApi_HostAddress = http://localhost:5287
 
+# @name login
+POST {{BlogApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+    "username": "{{$dotenv ADMIN_USERNAME}}",
+    "password": "{{$dotenv ADMIN_PASSWORD}}"
+}
+
+###
+
+GET {{BlogApi_HostAddress}}/api/posts
+Content-Type: application/json
+
+###
+
+GET {{BlogApi_HostAddress}}/api/posts/1
+Content-Type: application/json
+
+###
+
 POST {{BlogApi_HostAddress}}/api/posts
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 {
     "title": "Mi primer post",
@@ -13,6 +35,7 @@ Content-Type: application/json
 
 POST {{BlogApi_HostAddress}}/api/posts
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 {
     "id": 999,
@@ -25,6 +48,7 @@ Content-Type: application/json
 
 POST {{BlogApi_HostAddress}}/api/posts
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 {
     "title": "",
@@ -36,6 +60,7 @@ Content-Type: application/json
 
 POST {{BlogApi_HostAddress}}/api/posts
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 {
     "title": "Post nuevo",
@@ -47,6 +72,7 @@ Content-Type: application/json
 
 POST {{BlogApi_HostAddress}}/api/posts
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 {
     "title": "prueba",
@@ -56,22 +82,21 @@ Content-Type: application/json
 
 ###
 
-PUT {{BlogApi_HostAddress}}/api/posts/3
+PUT {{BlogApi_HostAddress}}/api/posts/1
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 {
-    "content": "CONTENIDO EDITADO"
+    "title": "CONTENIDO EDIT",
+    "content": "CONTENIDO EDITADO",
+    "isPublished": true
 }
 
 ###
 
-GET {{BlogApi_HostAddress}}/api/posts/3
+DELETE {{BlogApi_HostAddress}}/api/posts/12
 Content-Type: application/json
-
-###
-
-DELETE {{BlogApi_HostAddress}}/api/posts/5
-Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 ###
 
@@ -81,16 +106,6 @@ Content-Type: application/json
 {
     "username": "{{$dotenv ADMIN_USERNAME}}",
     "password": "cualquiercontrasena"
-}
-
-###
-
-POST {{BlogApi_HostAddress}}/api/auth/login
-Content-Type: application/json
-
-{
-    "username": "{{$dotenv ADMIN_USERNAME}}",
-    "password": "{{$dotenv ADMIN_PASSWORD}}"
 }
 
 ###
