@@ -12,7 +12,7 @@ var jwtKey = builder.Configuration["Jwt:Key"]
 // Add services to the container.
 
 builder.Services.AddControllers();
-builder.Services.AddDbContext<DbContext>(options =>
+builder.Services.AddDbContext<BlogDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
 
 builder.Services
