@@ -33,6 +33,7 @@ builder.Services
 
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<TokenService>();
+builder.Services.AddScoped<IPostService, PostService>();
 
 var app = builder.Build();
 

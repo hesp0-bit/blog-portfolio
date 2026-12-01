@@ -1,10 +1,8 @@
-using BlogApi.Data;
 using BlogApi.Dtos;
 using BlogApi.Models;
 using BlogApi.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace BlogApi.Controllers;
 
@@ -13,35 +11,25 @@ namespace BlogApi.Controllers;
 [Authorize(Roles = "Admin")]
 public class PostsController : ControllerBase
 {
-    private readonly BlogDbContext _context;
+    private readonly IPostService _postService;
 
-    public PostsController(BlogDbContext context)
+    public PostsController(IPostService postService)
     {
-        _context = context;
-    }
-
-    private IQueryable<Post> VisiblePosts()
-    {
-        var query = _context.Posts.AsQueryable();
-
-        if(!User.IsInRole("Admin"))
-            query = query.Where(p => p.IsPublished);
-
-        return query;
+        _postService = postService;
     }
 
     [HttpGet]
     [AllowAnonymous]
     public async Task<ActionResult<List<Post>>> GetAll()
     {
-        return await VisiblePosts().OrderByDescending(p => p.CreatedAt).ToListAsync();
+        return await _postService.GetAllAsync(User.IsInRole("Admin"));
     }
 
     [HttpGet("{id:int}")]
     [AllowAnonymous]
     public async Task<ActionResult<Post>> GetById(int id)
     {
-        var post = await VisiblePosts().FirstOrDefaultAsync(p => p.Id == id);
+        var post = await _postService.GetByIdAsync(id, User.IsInRole("Admin"));
 
         if (post is null)
             return NotFound();
@@ -53,7 +41,7 @@ public class PostsController : ControllerBase
     [AllowAnonymous]
     public async Task<ActionResult<Post>> GetBySlug(string slug)
     {   
-        var post = await VisiblePosts().FirstOrDefaultAsync(p => p.Slug == slug);
+        var post = await _postService.GetBySlugAsync(slug, User.IsInRole("Admin"));
 
         if (post is null)
             return NotFound();
@@ -64,63 +52,21 @@ public class PostsController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Post>> CreatePost(PostRequest request)
     {
-        var counter = 1;
-        var post = new Post
-        {
-            Title = request.Title,
-            Content = request.Content,
-            IsPublished = request.IsPublished,
-            CreatedAt = DateTime.UtcNow,
-            Slug = SlugGenerator.Generate(request.Title)
-        };
-
-        var baseSlug = post.Slug;
-        var candidate = baseSlug;
-
-        while (await _context.Posts.AnyAsync(p => p.Slug == candidate))
-        {
-            candidate = $"{baseSlug}-{counter}";
-            counter++;  
-        }
-
-        post.Slug = candidate;
-        _context.Posts.Add(post);
-        await _context.SaveChangesAsync();
-
+        var post = await _postService.CreateAsync(request);
         return CreatedAtAction(nameof(GetById), new { id = post.Id }, post);
     }
 
     [HttpPut("{id:int}")]
     public async Task<ActionResult> EditPost(int id, PostRequest request)
     {
-        var post = await _context.Posts.FindAsync(id);
-
-        if (post is null)
-        {
-            return NotFound();
-        }
-
-        post.Title = request.Title;
-        post.Content = request.Content;
-        post.IsPublished = request.IsPublished;
-        await _context.SaveChangesAsync();
-
-        return NoContent();
+        return await _postService.UpdateAsync(id, request) 
+            ? NoContent() : NotFound();
     }
 
     [HttpDelete("{id:int}")]
     public async Task<ActionResult> DeletePost(int id)
     {
-        var post = await _context.Posts.FindAsync(id);
-
-        if (post is null)
-        {
-            return NotFound();
-        }
-
-        _context.Posts.Remove(post);
-        await _context.SaveChangesAsync();
-
-        return NoContent();
+        return await _postService.DeleteAsync(id)
+            ? NoContent() : NotFound();
     }
 }
