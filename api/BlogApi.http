@@ -16,8 +16,20 @@ Content-Type: application/json
 
 ###
 
-GET {{BlogApi_HostAddress}}/api/posts/1
+GET {{BlogApi_HostAddress}}/api/posts/5
 Content-Type: application/json
+
+###
+
+GET {{BlogApi_HostAddress}}/api/posts
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+###
+
+GET {{BlogApi_HostAddress}}/api/posts/5
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 ###
 
@@ -29,6 +41,17 @@ Authorization: Bearer {{login.response.body.token}}
     "title": "Mi primer post",
     "content": "Hola, este es mi blog.",
     "isPublished": true
+}
+###
+
+POST {{BlogApi_HostAddress}}/api/posts
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+    "title": "Mi post borrador",
+    "content": "este es un borrador.",
+    "isPublished": false
 }
 
 ###
