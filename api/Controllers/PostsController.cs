@@ -90,7 +90,7 @@ public class PostsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = post.Id }, post);
     }
 
-    [HttpPut("{id}")]
+    [HttpPut("{id:int}")]
     public async Task<ActionResult> EditPost(int id, PostRequest request)
     {
         var post = await _context.Posts.FindAsync(id);
@@ -108,7 +108,7 @@ public class PostsController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id}")]
+    [HttpDelete("{id:int}")]
     public async Task<ActionResult> DeletePost(int id)
     {
         var post = await _context.Posts.FindAsync(id);
