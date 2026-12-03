@@ -1,15 +1,14 @@
 @if(post(); as p){
   <article>
     <h1>{{p.title}}</h1>
-    <h3>{{p.createdAt | date}}</h3>
+    <time>{{p.createdAt | date}}</time>
     <p>{{p.content}}</p>
-    <a routerLink="/">Volver al inicio</a>
   </article>
 
 } @else if(notFound()){
   <p>Post no encontrado.</p>
-  <a routerLink="/">Volver al inicio</a>
 } @else {
   <p>Cargando ...</p>
-  <a routerLink="/">Volver al inicio</a>
 }
+
+<a routerLink="/">Volver al inicio</a>

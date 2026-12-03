@@ -2,8 +2,10 @@
 @for (post of posts(); track post.id){
   <article>
     <header>
-      <h2 [routerLink]="['/blog', post.slug]">
-        {{post.title}}
+      <h2>
+        <a [routerLink]="['/blog', post.slug]">
+          {{post.title}}
+        </a>
       </h2>
       <p>{{post.createdAt | date}}</p>
     </header>
