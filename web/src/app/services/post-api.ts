@@ -11,4 +11,8 @@ export class PostApi {
   getPosts(): Observable<Post[]> {
     return this.http.get<Post[]>(this.baseUrl);
   }
+
+  getPostBySlug(slug: string): Observable<Post> {
+    return this.http.get<Post>(`${this.baseUrl}/slug/${slug}`)
+  }
 }
