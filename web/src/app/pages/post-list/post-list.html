@@ -9,6 +9,9 @@
       </h2>
       <p>{{post.createdAt | date}}</p>
     </header>
+    @if (!post.isPublished) {
+      <p>- Borrador -</p>
+    }
     <p>{{post.content}}</p>
   </article>
 } @empty {
