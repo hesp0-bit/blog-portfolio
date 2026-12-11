@@ -27,7 +27,7 @@ export class Login {
     const { username, password } = this.form.getRawValue();
 
     this.auth.login(username, password).subscribe({
-      next: () => this.router.navigate(['/']),
+      next: () => this.router.navigate(['/admin']),
       error: () => this.error.set(true),
     });
   }
