@@ -1,3 +1,30 @@
 <h1>Panel de administración</h1>
 
 <button type="button" (click)="logout()">Cerrar sesión</button>
+@if(error(); as message) {
+  <p role="alert">{{message}}</p>
+}
+
+<table>
+  <thead>
+    <tr>
+      <th>Título</th>
+      <th>Estado</th>
+      <th>Fecha</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(post of posts(); track post.id){
+      <tr>
+        <td>{{post.title}}</td>
+        <td>@if(post.isPublished){Publicado} @else {Borrador}</td>
+        <td>{{post.createdAt | date}}</td>
+        <td>
+          <button type="button" (click)="deletePost(post)">Eliminar</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+

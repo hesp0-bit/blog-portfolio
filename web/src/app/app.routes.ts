@@ -9,5 +9,11 @@ export const routes: Routes = [
   {path: '', component: PostList},
   {path: 'blog/:slug', component: PostDetail},
   {path: 'admin/login', component: Login},
-  {path: 'admin', component: Dashboard, canActivate: [authGuard]},
+  {
+    path: 'admin',
+    canActivate: [authGuard],
+    children: [
+      { path: '', component: Dashboard},
+    ]
+  },
 ];
